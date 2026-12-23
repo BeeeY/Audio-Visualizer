@@ -22,6 +22,14 @@
         let analyzer; // the audio analyzer!
         let data; // frequency data
 
+        const boat = new Image();
+        boat.src = "boat.png";
+
+        const boatWidth = 100;
+        const boatX = 150;
+        let boatY = canvas.height;
+        let boatAngle = 0;
+
         file.onchange = () => { // makes the function run whenever you upload a file
            if (!file.files.length) return; // only run if a file was selected
 
@@ -40,7 +48,7 @@
 
               analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
 
-              analyzer.smoothingTimeConstant = 0.8;
+              analyzer.smoothingTimeConstant = 0.9;
 
               data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
@@ -69,6 +77,8 @@
                  height
               ); // create one bar!
           }
+
+          ctx.drawImage(boat, 100, canvas.height - data[10] - 35, 10, 10);
 
           requestAnimationFrame(draw);
 

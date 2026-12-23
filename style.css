@@ -1,3 +1,32 @@
 body {
     background-color: rgb(98, 191, 180);
 }
+
+input {
+    font-family: "Jersey 15";
+    font-size: 20px;
+    margin: 15px;
+}
+
+audio {
+    margin: 15px;
+    border: 2px solid;
+    border-radius: 10px;
+}
+
+#file::file-selector-button {
+    font-family: "Jersey 15", sans-serif;
+    font-size: 18px;
+    border-radius: 10px;
+    background-color: rgb(110, 192, 182);
+    border: 2px solid;
+
+}
+
+#file::file-selector-button:hover {
+    background-color: rgb(131, 220, 209);
+}
+
+canvas {
+    image-rendering: pixelated;
+}
