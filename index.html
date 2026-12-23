@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
 </head>
@@ -37,6 +40,8 @@
 
               analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
 
+              analyzer.smoothingTimeConstant = 0.8;
+
               data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
 
                draw();
@@ -51,6 +56,8 @@
          ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
          const barWidth = canvas.width / data.length; // define a bar width
+
+         ctx.fillStyle = "rgb(119, 230, 217)";
 
          for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
               const height = data[i];
